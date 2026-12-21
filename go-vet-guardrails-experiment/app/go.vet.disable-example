@@ -1,0 +1,7 @@
+// Trial C escape hatch: copy this file to app/go.vet to suppress the
+// analyzer shipped by example.com/db for this package directory.
+//
+// Notice the tradeoff: disabling "sqlquery" for `.` silences BOTH the
+// edge case you intended to allow AND any genuinely unsafe calls in the
+// same package (like BadQuery). There are no inline per-line suppressions.
+disable . "sqlquery"

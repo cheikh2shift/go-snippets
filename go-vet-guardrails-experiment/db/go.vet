@@ -1,0 +1,10 @@
+// Guardrails shipped to downstream packages that import example.com/db.
+//
+// Consumers running `GOEXPERIMENT=vetfiles go test ./...` automatically run
+// this analyzer on their code without installing an external linter.
+//
+// To temporarily disable this check for a single package directory, add a
+// go.vet file containing:
+//
+//	disable . "sqlquery"
+enable importers example.com/db/internal/check.SQLQuery
